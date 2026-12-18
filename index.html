@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAIStein | An Autonomous Multi-Agent System for Science</title>
+<meta name="description" content="From a single research topic to goal design, experiments, verification and a draft paper, on its own.">
+<link rel="alternate" hreflang="ko" href="ko/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#1c1f26;--sub:#5b6270;--line:#d9dde5;--soft:#f5f6f9;--navy:#1f3a5f}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.75;font-size:17px;word-break:keep-all}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:var(--navy)}a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:24px;font-size:15px;color:var(--sub)}
+.logo{height:46px;width:auto;display:block}
+.head{padding-top:26px;padding-bottom:26px;border-bottom:2px solid var(--ink)}
+h1{font-size:clamp(34px,5vw,46px);line-height:1.2;margin:0;font-weight:800;letter-spacing:-.01em}
+.sub{font-size:clamp(18px,2.2vw,21px);margin:8px 0 0;color:#3a404c;font-weight:500}
+main>section.wrap{padding-top:52px}
+h2{font-size:24px;font-weight:700;margin:0 0 18px;padding-left:12px;border-left:4px solid var(--navy);line-height:1.3}
+.about p{margin:0 0 14px;max-width:48em}
+figure{margin:0}.diagram{display:block;border:1px solid var(--line);padding:12px;overflow-x:auto}
+.diagram img{display:block;width:100%;min-width:760px;height:auto}
+figcaption{font-size:14.5px;color:var(--sub);margin-top:8px;text-align:center}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;border-top:1px solid var(--line)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.2em 11em minmax(0,1fr);gap:0 8px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s) ".";color:var(--navy);font-weight:700}
+.steps b{font-weight:700}.steps span{color:#3a404c}
+table{width:100%;border-collapse:collapse;border-top:2px solid var(--navy);font-size:16px}
+th,td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--soft);font-weight:700}
+tbody th{width:15em;font-weight:700}tbody th small{display:block;font-weight:400;font-size:14.5px;color:var(--sub);margin-top:2px}
+td ul{margin:0;padding-left:1.1em}td li+li{margin-top:4px}
+.note.wrap{font-size:14px;color:var(--sub);padding-top:36px;padding-bottom:56px}
+@media (max-width:640px){body{font-size:16px}.wrap{padding:0 16px}.steps li{grid-template-columns:2em minmax(0,1fr)}.steps span{grid-column:2}
+ table,thead,tbody,tr,th,td{display:block}thead{display:none}tbody th{width:auto;border-bottom:0;padding-bottom:4px}td{padding-top:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top"><img class="logo" src="images/nais_logo.jpg" alt="NST National AI Institute for Science" width="448" height="116"><a href="ko/" lang="ko" hreflang="ko">한국어</a></div>
+  <div class="wrap"><div class="head"><h1>NAIStein</h1><p class="sub">An Autonomous Multi-Agent System for Science</p></div></div>
+</header>
+<main>
+<section class="wrap about"><h2>Overview</h2><p>NAIStein is a multi-agent system for scientific research that takes a single research topic and carries out the entire research process on its own, from designing research goals to writing the final report.</p><p>When a researcher provides a topic, the Research Planner (Solar Open 100B), post-trained on about 30,000 public papers, drafts the research goals, and the Refiner agent turns the draft into checkable goal items using related papers and data. The Research Agent writes code and runs experiments using tools that the Tool Selection Agent automatically picks for each goal item from its tool library.</p><p>Whenever the agent tries to finish, the output monitoring function checks the interim outputs and sends the agent back if something is missing. In the structured self-review stage that follows, results are checked against each goal item, and items that fall short are redone.</p><p>Once the draft paper is completed, the final verification stage checks the draft’s numbers against the experiment log, corrects them, and confirms the arithmetic of the corrected numbers with Lean. The resulting draft (text, figures and code) is handed to the researcher. The research process from topic input to final draft is visualized as a graph, so researchers can trace every step.</p></section>
+<section class="wrap"><h2>Research workflow</h2><figure><a class="diagram" href="images/naistein_workflow_en.png" target="_blank" rel="noopener"><img src="images/naistein_workflow_en.png" alt="NAIStein research workflow diagram: from a topic through research goal design, research execution, structured self-review and Lean-based verification to the final report, with output monitoring and the research trace" width="3450" height="1689"></a><figcaption>Figure 1. NAIStein research workflow (select to open at full size)</figcaption></figure></section>
+<section class="wrap"><h2>Process</h2><ol class="steps"><li><b>Topic input</b><span>The researcher enters a research topic.</span></li><li><b>Research goal design</b><span>The Research Planner drafts the goals and the Refiner agent turns them into checkable goal items.</span></li><li><b>Research execution</b><span>Code is written and experiments are run with the tools that fit each goal item.</span></li><li><b>Structured self-review</b><span>Results are checked against each goal item and items that fall short are redone.</span></li><li><b>Final verification</b><span>The draft’s numbers are checked against the experiment log, corrected, and confirmed with Lean.</span></li><li><b>Draft paper</b><span>Text, figures and code are handed to the researcher.</span></li></ol></section>
+<section class="wrap"><h2>Components</h2><table><thead><tr><th scope="col">Component</th><th scope="col">Function</th></tr></thead><tbody><tr><th scope="row">Research goal design<small>Research Planner · Refiner agent</small></th><td><ul><li>The Research Planner (Solar Open 100B), post-trained on about 30,000 public papers, drafts the research goals.</li><li>The Refiner agent turns the draft into checkable goal items using related papers and data.</li></ul></td></tr><tr><th scope="row">Tool selection<small>Tool Selection Agent</small></th><td><ul><li>A library of 24 scientific research tools, such as structure prediction, molecular dynamics and statistical tests.</li><li>Picks the tools each goal item needs and provides them to the Research Agent.</li></ul></td></tr><tr><th scope="row">Research execution<small>Research Agent · Figure Spec</small></th><td><ul><li>Writes code, runs experiments and makes figures.</li><li>Each figure’s panels, axes, line directions and bar values are written out as text, so the agent can read and check its own figures.</li></ul></td></tr><tr><th scope="row">Output monitoring<small>Prevents early stopping</small></th><td><ul><li>Checks the interim outputs periodically.</li><li>Sends the agent back when it tries to finish with something missing.</li></ul></td></tr><tr><th scope="row">Structured self-review<small>Evaluation Agent</small></th><td><ul><li>Tracks each goal item’s status as done or redo.</li><li>Experiments for items that fall short are redone to complete the draft paper.</li></ul></td></tr><tr><th scope="row">Lean-based verification<small>Final verification stage</small></th><td><ul><li>Checks the draft’s numbers against the experiment log and corrects mismatches.</li><li>Confirms the arithmetic of the corrected numbers with the Lean theorem prover.</li></ul></td></tr><tr><th scope="row">Research trace<small>A graph of outputs</small></th><td><ul><li>Topic input, goal items, code, figures, the evaluation log and the draft paper are linked as a graph.</li><li>Researchers can trace where each result came from, across the whole process.</li></ul></td></tr></tbody></table></section>
+<p class="wrap note">The information on this page is as of December 2026.</p>
+</main>
+</body>
+</html>
